@@ -1,0 +1,6 @@
+{
+  "name": "Responsive Landing Page",
+  "description": "A clean, professional, and responsive landing page built with pure HTML and CSS, featuring a hero section, feature grid, and contact form.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

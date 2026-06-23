@@ -1,0 +1,626 @@
+/* ==========================================================================
+   Obsidian Slate Dark theme - CSS variables
+   ========================================================================== */
+:root {
+    --bg-primary: #0a0c10;
+    --bg-secondary: #0f121a;
+    --card-bg: rgba(20, 24, 33, 0.75);
+    --card-border: rgba(255, 255, 255, 0.05);
+    
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    
+    --accent-indigo: #6366f1;
+    --accent-indigo-hover: #4f46e5;
+    --accent-indigo-glow: rgba(99, 102, 241, 0.3);
+    
+    --accent-amber: #f59e0b;
+    --accent-amber-hover: #d97706;
+    --accent-amber-glow: rgba(245, 158, 11, 0.25);
+    
+    --btn-digit: #1b202c;
+    --btn-digit-hover: #242b3b;
+    --btn-utility: #212836;
+    --btn-utility-hover: #2d364a;
+    
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Reset & Page Structure
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+    padding: 24px 16px;
+}
+
+/* Ambient Background Light Orbs */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.15;
+}
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background-color: var(--accent-indigo);
+    top: -100px;
+    left: -100px;
+}
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background-color: var(--accent-amber);
+    bottom: -150px;
+    right: -100px;
+}
+
+/* Main Container Layout */
+.container {
+    width: 100%;
+    max-width: 460px; /* Aligned into a single clean responsive layout card */
+    margin: 0 auto;
+    z-index: 10;
+}
+
+.workspace {
+    width: 100%;
+}
+
+/* ==========================================================================
+   Calculator Module Layout & Aesthetics
+   ========================================================================== */
+.calculator-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 28px;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Branding Header */
+.calc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 12px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.brand-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent-indigo), var(--accent-amber));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+}
+.brand h1 {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+.subtext {
+    font-size: 10px;
+    color: var(--text-secondary);
+    display: block;
+}
+
+/* Header Actions containing modern utility buttons */
+.header-actions {
+    display: flex;
+    gap: 6px;
+}
+.action-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    color: var(--text-secondary);
+    padding: 8px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+}
+.action-btn:active {
+    transform: translateY(1px);
+}
+/* Highlighted state classes for toggles */
+.action-btn.active-indigo {
+    background: rgba(99, 102, 241, 0.15) !important;
+    border-color: rgba(99, 102, 241, 0.3) !important;
+    color: #a5b4fc !important;
+}
+.action-btn.active-amber {
+    background: rgba(245, 158, 11, 0.15) !important;
+    border-color: rgba(245, 158, 11, 0.3) !important;
+    color: #fcd34d !important;
+}
+
+.icon {
+    width: 15px;
+    height: 15px;
+}
+.icon-indigo { color: var(--accent-indigo); }
+.icon-amber { color: var(--accent-amber); }
+
+/* ==========================================================================
+   Calculator Screen Display
+   ========================================================================== */
+.display-container {
+    background: rgba(8, 10, 15, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-end;
+    min-height: 110px;
+    justify-content: flex-end;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Formulas expression render text */
+.display-expression {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    color: var(--text-secondary);
+    letter-spacing: -0.02em;
+    min-height: 22px;
+    word-break: break-all;
+    white-space: pre-wrap;
+    text-align: right;
+    width: 100%;
+    user-select: none;
+}
+
+/* Active status row indicators */
+.display-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.active-indicator {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+.active-indicator.visible {
+    opacity: 1;
+    color: var(--accent-indigo);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+/* Calculated screen main outcome value */
+.display-result {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    word-break: break-all;
+    white-space: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+}
+.display-result::-webkit-scrollbar {
+    display: none;
+}
+
+/* ==========================================================================
+   In-card Expandable Collapsible Panels (History, Shortcuts, Sci-panel)
+   Using max-height / grid trick for elegant hardware expedited transitions
+   ========================================================================== */
+.slide-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1), margin-bottom 0.3s ease;
+    overflow: hidden;
+}
+.slide-panel.open {
+    grid-template-rows: 1fr;
+    margin-bottom: 4px;
+}
+.slide-panel-content {
+    min-height: 0; /* Necessary constraint for the height transition */
+}
+
+/* Panel Internal Header */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 4px 2px 10px 2px;
+    margin-bottom: 10px;
+}
+.panel-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.text-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: var(--transition-smooth);
+}
+.text-btn:hover {
+    color: var(--text-primary);
+}
+
+/* Embedded History Scroll Panel styling */
+.history-list-wrapper {
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 4px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 10px;
+}
+.history-list-wrapper::-webkit-scrollbar {
+    width: 4px;
+}
+.history-list-wrapper::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.01);
+}
+.history-list-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+}
+
+.history-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.history-empty {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 12px 0;
+    font-style: italic;
+}
+.history-item {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+    text-align: right;
+    transition: var(--transition-smooth);
+}
+.history-item:hover {
+    background: rgba(99, 102, 241, 0.05);
+    border-color: rgba(99, 102, 241, 0.15);
+}
+.hist-expr {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    display: block;
+    margin-bottom: 1px;
+    word-break: break-all;
+}
+.hist-res {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    word-break: break-all;
+}
+
+/* Embedded Shortcuts Panel grid styling */
+.shortcuts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 4px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 10px;
+}
+.shortcuts-grid::-webkit-scrollbar {
+    width: 3px;
+}
+.shortcuts-grid::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+}
+.shortcut-item {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    border-radius: 8px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.shortcut-item .key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--accent-amber);
+    background: rgba(245, 158, 11, 0.06);
+    padding: 1px 4px;
+    border-radius: 4px;
+    align-self: flex-start;
+}
+.shortcut-item .desc {
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Scientific drawer collapsible container
+   ========================================================================== */
+.scientific-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1), margin-bottom 0.3s ease;
+    overflow: hidden;
+}
+.scientific-panel.open {
+    grid-template-rows: 1fr;
+    margin-bottom: 4px;
+}
+.scientific-grid {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--card-border);
+}
+@media (min-width: 360px) {
+    .scientific-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+/* ==========================================================================
+   Primary Button Grid & Buttons Style
+   ========================================================================== */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* General Button style sheet */
+.btn {
+    outline: none;
+    border: none;
+    height: 54px;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    transition: var(--transition-smooth);
+    position: relative;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Button variants layout categories */
+.btn-digit {
+    background-color: var(--btn-digit);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.01);
+}
+.btn-digit:hover {
+    background-color: var(--btn-digit-hover);
+    transform: translateY(-1.5px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-utility {
+    background-color: var(--btn-utility);
+    color: var(--text-secondary);
+}
+.btn-utility:hover {
+    background-color: var(--btn-utility-hover);
+    color: var(--text-primary);
+    transform: translateY(-1.5px);
+}
+
+.btn-operator {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--accent-amber);
+    border: 1px solid rgba(245, 158, 11, 0.12);
+    font-size: 20px;
+}
+.btn-operator:hover {
+    background-color: var(--accent-amber);
+    color: white;
+    transform: translateY(-1.5px);
+    box-shadow: 0 5px 12px var(--accent-amber-glow);
+}
+
+.btn-equals {
+    background: var(--accent-indigo);
+    color: white;
+    font-size: 21px;
+    box-shadow: 0 4px 10px var(--accent-indigo-glow);
+}
+.btn-equals:hover {
+    background: var(--accent-indigo-hover);
+    transform: translateY(-1.5px);
+    box-shadow: 0 6px 14px var(--accent-indigo-glow);
+}
+
+/* Scientific buttons */
+.btn-sci {
+    height: 40px;
+    border-radius: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    background-color: rgba(99, 102, 241, 0.08);
+    color: #a5b4fc;
+    border: 1px solid rgba(99, 102, 241, 0.12);
+}
+.btn-sci:hover {
+    background-color: var(--accent-indigo);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px var(--accent-indigo-glow);
+}
+
+/* Backspace icon */
+.btn-backspace svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Toggle scientific icon */
+.toggle-arrows {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 8px;
+    gap: 1px;
+    color: var(--accent-indigo);
+    transition: var(--transition-smooth);
+}
+.btn-toggle-sci:hover .toggle-arrows {
+    color: var(--text-primary);
+}
+.btn-toggle-sci.active-toggle .toggle-arrows {
+    transform: rotate(180deg);
+}
+
+/* Press state classes */
+.btn-pressed, .btn:active {
+    transform: scale(0.94) translateY(1px) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Drawer active highlights */
+.calc-footer {
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid var(--card-border);
+    padding-top: 12px;
+}
+.calc-footer span {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Toaster feedback notification popup
+   ========================================================================== */
+.toast {
+    position: fixed;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #10b981;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+    z-index: 1000;
+    transition: bottom 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+}
+.toast.show {
+    bottom: 20px;
+}
+
+/* Formula syntax highlighter matches */
+.math-func {
+    color: var(--accent-indigo);
+    font-weight: 500;
+}
+.math-op {
+    color: var(--accent-amber);
+    font-weight: 600;
+}
+.math-bracket {
+    color: #38bdf8;
+}
+.math-constant {
+    color: #f472b6;
+}

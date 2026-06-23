@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator Instrument</title>
+    <!-- Custom Typography Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <!-- Stars/Ambient Background Glows -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="container">
+        <!-- Main Workspace: Single beautifully proportioned Calculator card -->
+        <main class="workspace">
+            
+            <!-- Calculator Module -->
+            <section class="calculator-card" id="calculator-section">
+                <!-- Branding Header inside the calculator -->
+                <header class="calc-header">
+                    <div class="brand">
+                        <div class="brand-icon">%</div>
+                        <div>
+                            <h1>Calculator</h1>
+                            <span class="subtext">Scientific Engine</span>
+                        </div>
+                    </div>
+                    <!-- Header Actions: Toggles (History, Shortcuts) and Copy next to each other -->
+                    <div class="header-actions">
+                        <!-- History toggle icon button -->
+                        <button id="btn-history-toggle" class="action-btn" title="Toggle History">
+                            <svg class="icon icon-indigo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </button>
+                        <!-- Keyboard Shortcuts toggle icon button -->
+                        <button id="btn-shortcuts-toggle" class="action-btn" title="Toggle Shortcuts">
+                            <svg class="icon icon-amber" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><line x1="6" y1="8" x2="6" y2="8"></line><line x1="10" y1="8" x2="10" y2="8"></line><line x1="14" y1="8" x2="14" y2="8"></line><line x1="18" y1="8" x2="18" y2="8"></line><line x1="6" y1="12" x2="6" y2="12"></line><line x1="10" y1="12" x2="10" y2="12"></line><line x1="14" y1="12" x2="14" y2="12"></line><line x1="18" y1="12" x2="18" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg>
+                        </button>
+                        <!-- Copy action button -->
+                        <button id="btn-copy" class="action-btn" title="Copy Result">
+                            <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Calculator Screen Display -->
+                <div class="display-container">
+                    <div id="display-expr" class="display-expression" placeholder="0"></div>
+                    <div class="display-row">
+                        <span id="active-indicator" class="active-indicator">● LIVE</span>
+                        <div id="display-result" class="display-result">0</div>
+                    </div>
+                </div>
+
+                <!-- Internal Collapsible History Panel -->
+                <div class="slide-panel" id="history-panel">
+                    <div class="slide-panel-content">
+                        <div class="panel-header">
+                            <span class="panel-title text-indigo">Calculation History</span>
+                            <button id="btn-clear-history" class="text-btn">Clear</button>
+                        </div>
+                        <div class="history-list-wrapper">
+                            <ul id="history-items" class="history-items">
+                                <li class="history-empty">No calculations yet</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Internal Collapsible Keyboard Shortcuts Panel -->
+                <div class="slide-panel" id="shortcuts-panel">
+                    <div class="slide-panel-content">
+                        <div class="panel-header">
+                            <span class="panel-title text-amber">Keyboard Shortcuts Map</span>
+                        </div>
+                        <div class="shortcuts-grid">
+                            <div class="shortcut-item">
+                                <span class="key">0-9</span>
+                                <span class="desc">Digits</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <span class="key">+ - * /</span>
+                                <span class="desc">Math keys</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <span class="key">Enter</span>
+                                <span class="desc">Solve (=)</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <span class="key">Bksp</span>
+                                <span class="desc">Delete</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <span class="key">Esc</span>
+                                <span class="desc">Reset (AC)</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <span class="key">s, o, t</span>
+                                <span class="desc">sin, cos, tan</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <span class="key">q, r</span>
+                                <span class="desc">√ (sqrt)</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <span class="key">l, n</span>
+                                <span class="desc">log, ln</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <span class="key">p, e</span>
+                                <span class="desc">π, Euler e</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <span class="key">( )</span>
+                                <span class="desc">Brackets</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <span class="key">!</span>
+                                <span class="desc">Factorial</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <span class="key">i</span>
+                                <span class="desc">inv (1/x)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collapsible Scientific Operations Panel -->
+                <div class="scientific-panel" id="scientific-panel">
+                    <div class="scientific-grid">
+                        <button class="btn btn-sci" data-val="sin(" id="btn-sin" title="Sine (Angle in Degrees)">sin</button>
+                        <button class="btn btn-sci" data-val="cos(" id="btn-cos" title="Cosine (Angle in Degrees)">cos</button>
+                        <button class="btn btn-sci" data-val="tan(" id="btn-tan" title="Tangent (Angle in Degrees)">tan</button>
+                        <button class="btn btn-sci" data-val="log(" id="btn-log" title="Logarithm Base 10">log</button>
+                        <button class="btn btn-sci" data-val="ln(" id="btn-ln" title="Natural Logarithm">ln</button>
+                        <button class="btn btn-sci" data-val="√(" id="btn-sqrt" title="Square Root">√</button>
+                        <button class="btn btn-sci" data-val="²" id="btn-square" title="Square (x²)">x²</button>
+                        <button class="btn btn-sci" data-val="inv(" id="btn-inv" title="Inverse (1/x)">inv</button>
+                        <button class="btn btn-sci" data-val="π" id="btn-pi" title="Pi Constant">π</button>
+                        <button class="btn btn-sci" data-val="e" id="btn-e" title="Euler's e">e</button>
+                        <button class="btn btn-sci" data-val="!" id="btn-fact" title="Factorial (x!)">x!</button>
+                        <button class="btn btn-sci" data-val="(" id="btn-lparen" title="Open Bracket">(</button>
+                        <button class="btn btn-sci" data-val=")" id="btn-rparen" title="Close Bracket">)</button>
+                    </div>
+                </div>
+
+                <!-- Primary Button Grid Layout (4 Columns) -->
+                <div class="button-grid">
+                    <!-- Row 1 -->
+                    <button class="btn btn-utility" data-val="AC" id="btn-ac" title="All Clear">AC</button>
+                    <button class="btn btn-utility btn-toggle-sci" id="btn-toggle-sci" title="Toggle Scientific Operations">
+                        <div class="toggle-arrows">
+                            <span class="arrow-up">▲</span>
+                            <span class="arrow-down">▼</span>
+                        </div>
+                    </button>
+                    <button class="btn btn-utility" data-val="%" id="btn-percent" title="Percentage">%</button>
+                    <button class="btn btn-operator" data-val="÷" id="btn-divide">÷</button>
+
+                    <!-- Row 2 -->
+                    <button class="btn btn-digit" data-val="7" id="btn-7">7</button>
+                    <button class="btn btn-digit" data-val="8" id="btn-8">8</button>
+                    <button class="btn btn-digit" data-val="9" id="btn-9">9</button>
+                    <button class="btn btn-operator" data-val="×" id="btn-multiply">×</button>
+
+                    <!-- Row 3 -->
+                    <button class="btn btn-digit" data-val="4" id="btn-4">4</button>
+                    <button class="btn btn-digit" data-val="5" id="btn-5">5</button>
+                    <button class="btn btn-digit" data-val="6" id="btn-6">6</button>
+                    <button class="btn btn-operator" data-val="−" id="btn-subtract">−</button>
+
+                    <!-- Row 4 -->
+                    <button class="btn btn-digit" data-val="1" id="btn-1">1</button>
+                    <button class="btn btn-digit" data-val="2" id="btn-2">2</button>
+                    <button class="btn btn-digit" data-val="3" id="btn-3">3</button>
+                    <button class="btn btn-operator" data-val="+" id="btn-add">+</button>
+
+                    <!-- Row 5 -->
+                    <button class="btn btn-digit" data-val="0" id="btn-0">0</button>
+                    <button class="btn btn-digit" data-val="." id="btn-dot">.</button>
+                    <button class="btn btn-digit btn-backspace" data-val="⌫" id="btn-backspace" title="Backspace">
+                        <svg class="backspace-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
+                    </button>
+                    <button class="btn btn-equals" data-val="=" id="btn-equals">=</button>
+                </div>
+
+                <!-- Footer text inside the calculator -->
+                <footer class="calc-footer">
+                    <span>Keyboard inputs active</span>
+                </footer>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Notification popup when copied -->
+    <div id="toast" class="toast">Result copied to clipboard!</div>
+
+    <!-- App Logic -->
+    <script src="/script.js"></script>
+</body>
+</html>
